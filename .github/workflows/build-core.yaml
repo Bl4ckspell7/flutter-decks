@@ -39,14 +39,6 @@ jobs:
           sdk: "stable"
           flavor: "release"
 
-      # Windows runner images since 20261207 lack unzip, which flutter-action
-      # needs (actions/runner-images#15504, subosito/flutter-action#408).
-      # Skips once the image ships unzip again; drop the step then.
-      - name: Install unzip on Windows
-        if: runner.os == 'Windows'
-        shell: bash
-        run: command -v unzip || choco install unzip --version 6.0.0.20250209 -y --no-progress
-
       - name: Setup Flutter
         uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
